@@ -1,0 +1,93 @@
+.dashboard {
+  padding: 20px;
+  overflow-x: hidden;
+}
+
+.dashboard-title {
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 20px;
+  color: #1e293b;
+}
+
+.category-block {
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+.category-title {
+  font-size: 18px;
+  margin-bottom: 12px;
+  color: #2563eb;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* 2 cartes par ligne */
+  gap: 12px;
+}
+
+.card {
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 13px;
+  overflow: hidden;
+}
+
+.card-title {
+  font-weight: bold;
+  font-size: 13px;
+  color: #111827;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card-meta {
+  font-size: 12px;
+  color: #6b7280;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.file-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 8px;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.btn-success { background: #16a34a; color: white; }
+.btn-danger { background: #dc2626; color: white; }
+.btn-primary { background: #2563eb; color: white; }
+
+.btn-success:hover { background: #15803d; }
+.btn-danger:hover { background: #b91c1c; }
+.btn-primary:hover { background: #1d4ed8; }
+
+.empty-msg {
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+@media (max-width: 768px) {
+  .cards-grid {
+    grid-template-columns: 1fr; /* 1 carte par ligne sur mobile */
+  }
+}

@@ -1,0 +1,122 @@
+/* --- Sidebar container --- */
+.sidebar {
+  width: 240px;
+  background: #1e293b;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease;
+}
+
+/* --- Header --- */
+.sidebar-header {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* titre à gauche, X à droite */
+  font-weight: bold;
+  font-size: 18px;
+  padding: 0 16px;
+  border-bottom: 1px solid #334155;
+}
+
+/* --- Bouton fermer --- */
+.close-btn {
+  display: none; /* caché par défaut */
+  background: transparent;
+  border: none;
+  color: #cbd5e1;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 6px;
+}
+
+/* --- Navigation --- */
+.sidebar nav {
+  padding: 20px;
+  flex: 1;
+}
+
+.sidebar button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 8px;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  border-radius: 6px;
+  font-size: 15px;
+  transition: background 0.2s ease;
+}
+
+.sidebar button.active {
+  background: #2563eb;
+}
+
+.sidebar button:hover {
+  background: #334155;
+}
+
+/* --- Footer (déconnexion) --- */
+.sidebar-footer {
+  padding: 10px;
+  border-top: 1px solid #334155;
+}
+
+.sidebar-footer button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #dc2626;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  padding: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.sidebar-footer button:hover {
+  background: #b91c1c;
+}
+
+/* --- Desktop: sidebar toujours visible, pas de bouton fermer --- */
+@media (min-width: 769px) {
+  .sidebar {
+    position: relative;
+    transform: none !important;
+  }
+
+  .close-btn {
+    display: none !important;
+  }
+}
+
+/* --- Mobile: sidebar slide-in, bouton fermer visible --- */
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    transform: translateX(-100%);
+    z-index: 1000;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .close-btn {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+  }
+}
